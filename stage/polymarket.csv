@@ -1,5 +1,4 @@
 uri,cc
 vless://7961285d-ede4-4548-841f-65cb7ed37bf9@138.16.200.248:443?security=reality&type=tcp&sni=kz1.stich.my&fp=firefox&flow=xtls-rprx-vision&sid=305321c34191f1f3&pbk=Y07ggJqQKTBrqbeLvMqqX2FwR4bsYaC16qtMA1x4QhU,KZ
-vless://f0b1968e-98c8-49bd-8377-f7061a9b333d@144.31.239.148:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=W0InrsmHz2Ny0UzgCnM6Fkw8TppYqSwDIFdAW5LiuDw&security=reality&sid=06a5bf94fcb01c36&sni=fi1-serv.maxleshax.icu&type=tcp,FI
+vless://9210aa8d-dd42-41c3-b7ca-e03828bd1760@izhevsk.autorazbor.org:443?&security=reality&flow=xtls-rprx-vision&pbk=XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU&sid=6ba85179&fp=firefox&sni=izhevsk.autorazbor.org&type=tcp&headerType=none&host=izhevsk.autorazbor.org&path=%2F,CH
 vless://b8bc7065-dc18-4a1a-a376-e7385012cce9@app-ms-38.ecom-ai-solutions.com:443?security=reality&encryption=none&pbk=nW0lYcH6WQFuN_CAOP4LKdZvIdxbuPWMLKxq-18KQBA&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=assets-ms-38.ecom-ai-solutions.com&sid=7ad73ab960ab7556,FI
-vless://b8bc7065-dc18-4a1a-a376-e7385012cce9@app-ms-38.ecom-ai-solutions.com:443?encryption=none&flow=xtls-rprx-vision&fp=randomized&pbk=nW0lYcH6WQFuN_CAOP4LKdZvIdxbuPWMLKxq-18KQBA&security=reality&sid=7ad73ab960ab7556&sni=assets-ms-38.ecom-ai-solutions.com&type=tcp,FI
