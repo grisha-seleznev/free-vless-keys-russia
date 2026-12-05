@@ -1,3 +1,4 @@
 uri,cc
 vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
-vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@648bddt.fi6.hopnode.icu:443?security=reality&encryption=none&pbk=rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY&headerType=none&fp=firefox&spx=%2F&type=tcp&sni=648bddt.fi6.hopnode.icu&sid=2ded94f2e874a146,FI
+vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@df1fa7t.fi6.hopnode.icu:443?&security=reality&flow=xtls-rprx-vision&pbk=ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4&sid=371542a1abe2b9f7&fp=chrome&sni=df1fa7t.fi6.hopnode.icu&type=tcp&headerType=none&host=df1fa7t.fi6.hopnode.icu&path=%2F,FI
+vless://55ba7b31-b0eb-4362-9c9b-fc53b0a53fab@31.77.138.5:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=A_h5ecRXxMPMJwSqT3Wzcs93TZrRmv1Wkb-9daHzngU&security=reality&sid=8223daaa6d035100&sni=fi1.setlocation.top&type=tcp,EE
