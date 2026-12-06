@@ -1,8 +1,3 @@
 uri,cc
-vless://355f7f07-352c-452e-a628-c357380f8034@93.183.86.241:443?flow=xtls-rprx-vision&security=reality&sni=maple-cove.cdn.cachefleet.com&fp=firefox&pbk=KOgPteoWEwtVtykS2FGV5NHdZw6197VzbITPGkUJDBQ,KZ
-vless://7f99eb58-5983-00aa-9c02-d8cea49f7074@13.143.137.100:443?encryption=none&type=xhttp&security=reality&sni=ozon.ru&pbk=0omtLHQHyKnV7w05maiOqvL5PvxdCQKw_zDqqgR28X8&sid=8d0ff3d6ec629371&fp=chrome&path=/aqkk8j6ayx76aw67mb&host=13.143.137.100,FI
 vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
-vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@194.87.138.206:443?security=reality&encryption=none&sni=kz4.nfnpx.online&fp=firefox&pbk=dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418&sid=c47eebaddf019503&flow=xtls-rprx-vision,KZ
-vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@ea3933t.fi1.h1clayd.click:443?fp=firefox&pbk=WAUjpahuVwoBV0yxsKiEUQZC5lm5IGAm7DwRMAo6ogY&security=reality&sid=8bb8b79f1b956c75&sni=ea3933t.fi1.h1clayd.click&type=tcp,EE
-vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@df1fa7t.fi25.nodegate.club:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=df1fa7t.fi25.nodegate.club&pbk=ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4&sid=371542a1abe2b9f7&fp=firefox&spx=/,FI
-vless://3f726ef3-1385-4715-9ca8-f3513c687240@cd1416t.fi20.nodegate.club:443?type=tcp&security=reality&flow=xtls-rprx-vision&sni=cd1416t.fi20.nodegate.club&fp=firefox&pbk=C2aHjTW2xg_kF8Pd-f_FT1ovRxvo4E92EQSgcAVDIVI&sid=48a9ae8dcf5b68f5,FI
+vless://7f99eb58-5983-00aa-9c02-d8cea49f7074@13.143.137.100:443?encryption=none&type=xhttp&security=reality&sni=ozon.ru&pbk=0omtLHQHyKnV7w05maiOqvL5PvxdCQKw_zDqqgR28X8&sid=8d0ff3d6ec629371&fp=chrome&path=/aqkk8j6ayx76aw67mb&host=13.143.137.100,FI
