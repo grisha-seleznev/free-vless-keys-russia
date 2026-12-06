@@ -1,5 +1,6 @@
 uri,cc
-vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=&sni=6d0d3ct.se5.h1clayd.shop,SE
 vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
-vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@df1fa7t.fi6.hopnode.icu:443?security=reality&encryption=none&pbk=ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4&headerType=none&fp=firefox&spx=%2F&type=tcp&flow=xtls-rprx-vision&sni=df1fa7t.fi6.hopnode.icu&sid=371542a1abe2b9f7,FI
+vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=&sni=6d0d3ct.se5.h1clayd.shop,SE
 vless://3f726ef3-1385-4715-9ca8-f3513c687240@07ea0931.fi10.nodegate.club:443?encryption=none&fp=firefox&host=07ea0931.fi10.nodegate.club&mode=auto&path=%2Fapi%2Fv1%2Fa89aebd2d799476e7e49&pbk=yM5yO804CFi1ESIG56c5gJoGTBowfmoQEM_jZ1OzlDI&security=reality&sid=b74274144af87fec&sni=07ea0931.fi10.nodegate.club&type=xhttp,FI
+vless://3f726ef3-1385-4715-9ca8-f3513c687240@cd1416t.fi20.nodegate.club:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=cd1416t.fi20.nodegate.club&pbk=C2aHjTW2xg_kF8Pd-f_FT1ovRxvo4E92EQSgcAVDIVI&sid=48a9ae8dcf5b68f5&fp=firefox,FI
+vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@df1fa7t.fi6.hopnode.icu:443?security=reality&encryption=none&pbk=ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4&headerType=none&fp=firefox&spx=%2F&type=tcp&flow=xtls-rprx-vision&sni=df1fa7t.fi6.hopnode.icu&sid=371542a1abe2b9f7,FI
