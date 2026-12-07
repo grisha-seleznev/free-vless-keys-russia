@@ -1,16 +1,13 @@
 name: Post-check keys
 
-# Срабатывает, когда NL-сервер публикует свежий список из РФ (stage/result.txt).
-# Проверяет ключи через xray и убирает из подписок умершие.
-
 on:
   push:
     branches: [main]
-    paths: ["stage/result.txt"]
+    paths: ["stage/result.txt", ".checker/**", ".github/workflows/update.yml"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-keys
@@ -19,53 +16,31 @@ concurrency:
 jobs:
   post-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: public
-      - uses: actions/checkout@v4
-        with:
-          repository: megnar/vless-reality-checker
-          ssh-key: ${{ secrets.CHECKER_SSH_KEY }}
-          path: checker
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
+      - name: Get verified Xray release
+        shell: python
+        run: |
+          import hashlib, io, pathlib, re, urllib.request, zipfile
+          base = 'https://github.com/XTLS/Xray-core/releases/download/v26.10.31/Xray-linux-64.zip'
+          data = urllib.request.urlopen(base, timeout=120).read()
+          digest = urllib.request.urlopen(base + '.dgst', timeout=30).read().decode()
+          expected = re.search(r'SHA2-256=\s*([0-9a-f]{64})', digest).group(1)
+          assert hashlib.sha256(data).hexdigest() == expected, 'Xray checksum mismatch'
+          with zipfile.ZipFile(io.BytesIO(data)) as archive:
+              pathlib.Path('xray').write_bytes(archive.read('xray'))
+          pathlib.Path('xray').chmod(0o700)
+      - name: Diagnostic from GitHub network
+        run: python .checker/advisory.py --input stage/result.txt --xray "$PWD/xray" --output advisory
+      - name: Save diagnostic results
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          path: checker/bin
-          key: xray-${{ hashFiles('checker/get_xray.py') }}
-      - name: Get xray
-        working-directory: checker
-        run: test -x bin/xray || python get_xray.py
-      - name: Configure hourly subscriptions
-        run: |
-          sed -i "s/UPDATE_HOURS = 3/UPDATE_HOURS = 1/" checker/publish.py
-          python -c 'from pathlib import Path; p=Path("checker/post_check.py"); s=p.read_text(); assert "max(5, len(recs) // 2)" in s; p.write_text(s.replace("max(5, len(recs) // 2)", "max(7, len(recs) // 2)"))'
-      - name: Post-check
-        env:
-          TG_KEYS: "7"
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
-        working-directory: checker
-        run: python post_check.py --public ../public
-      - name: Commit
-        working-directory: public
-        run: |
-          git config user.name "Bounty VPN"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -m "✅ Постпроверка: убраны умершие ключи ($(TZ=Europe/Moscow date '+%d.%m.%Y %H:%M') МСК)"
-          git push
-      - name: Alert
-        if: failure()
-        env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${ADMIN_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Bounty ключи: постпроверка упала. ${RUN_URL}"
+          name: github-network-advisory
+          path: advisory/
+          if-no-files-found: warn
+          retention-days: 7
