@@ -1,9 +1,9 @@
 uri,cc
+vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@6d0d3ct.se5.h1clayd.shop:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
 vless://355f7f07-352c-452e-a628-c357380f8034@93.183.86.241:443?security=reality&encryption=none&pbk=KOgPteoWEwtVtykS2FGV5NHdZw6197VzbITPGkUJDBQ&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=maple-cove.cdn.cachefleet.com,KZ
 vless://355f7f07-352c-452e-a628-c357380f8034@93.183.86.241:443?flow=xtls-rprx-vision&security=reality&sni=maple-cove.cdn.cachefleet.com&fp=firefox&pbk=KOgPteoWEwtVtykS2FGV5NHdZw6197VzbITPGkUJDBQ,KZ
 vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@194.87.138.206:443?type=tcp&security=reality&flow=xtls-rprx-vision&fp=chrome&pbk=dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418&sid=c47eebaddf019503&sni=kz4.nfnpx.online,KZ
+vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
 vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=&sni=6d0d3ct.se5.h1clayd.shop,SE
-vless://2da4ad05-f029-43a1-927c-fa50b817f2b5@f3bca5t.se5.hopnode.icu:443?fp=firefox&pbk=-3k0Z06HvmiT66CZAqOuJU30Bedk3FPppb8RscbnCFo&security=reality&sid=7a1d77c38b46e553&sni=f3bca5t.se5.hopnode.icu&spx=%2F&type=tcp,SE
-vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@6d0d3ct.se5.h1clayd.shop:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=firefox&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F,SE
 vless://63752397-93b6-4508-960e-d02af372e220@ee-tcp.h1.vpnprime.ru:443?encryption=none&fp=&pbk=ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI&security=reality&sid=e8295d03424ff37a&sni=4d4f0et.ee5.safetunn.shop&type=tcp,EE
-vless://2da4ad05-f029-43a1-927c-fa50b817f2b5@f1a8d9g.se5.hopnode.icu:443?fp=firefox&pbk=69cyDeqND3BnADZahumWrlBKCgjEW7D9_d9UWS7-yhg&security=reality&serviceName=5cf02f416c89&sid=4a77484861415543&sni=f1a8d9g.se5.hopnode.icu&spx=%2F&type=grpc,SE
+vless://7f99eb58-5983-00aa-9c02-d8cea49f7074@13.143.137.100:443?encryption=none&type=xhttp&security=reality&sni=ozon.ru&pbk=0omtLHQHyKnV7w05maiOqvL5PvxdCQKw_zDqqgR28X8&sid=8d0ff3d6ec629371&fp=chrome&path=/aqkk8j6ayx76aw67mb&host=13.143.137.100,FI
