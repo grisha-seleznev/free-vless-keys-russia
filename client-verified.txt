@@ -1,11 +1,11 @@
 #profile-title: Bounty VPN | Client verified
 #profile-update-interval: 1
 # Verified from a client network; a snapshot, not an uptime guarantee.
-# Published UTC: 2026-12-07T21:29:30Z
+# Published UTC: 2026-12-07T23:18:48Z
 hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443?headerType=none&encryption=none&sni=dc1.evilnet.lat
 hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443/
-vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:443?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
 vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:2053?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
+vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:443?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
 vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:4443?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
-vless://ab7e41c5-ebdf-441a-b2d6-aa0ce324f519@168.113.142.147:2443?type=xhttp&security=reality&sni=m2.mincreaft.com&pbk=CyYVfyGKVDNDlRvXNYS_vzzT_DBOqrQllOaPXmNWMgI&sid=0cadd9592aeca56b&fp=firefox&path=%2Fconnect%2F30874eced62ede62&host=168.113.142.147&mode=auto
 vless://9f0831c9-913f-42b4-aa6b-fe0cd728a152@nl2.hys.braidx.tech:2443?encryption=none&flow=xtls-rprx-vision&fp=chrome&pbk=dGvuz-qWbuDIWpKLQWN_Q7fpY7yKmV-6pWGsEJDlsko&security=reality&sid=e24a307fc0080d93&sni=nl2.hys.braidx.tech&type=tcp
+vless://ab7e41c5-ebdf-441a-b2d6-aa0ce324f519@168.113.142.147:2443?type=xhttp&security=reality&sni=m2.mincreaft.com&pbk=CyYVfyGKVDNDlRvXNYS_vzzT_DBOqrQllOaPXmNWMgI&sid=0cadd9592aeca56b&fp=firefox&path=%2Fconnect%2F30874eced62ede62&host=168.113.142.147&mode=auto
