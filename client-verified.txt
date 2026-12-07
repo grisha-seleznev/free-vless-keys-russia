@@ -1,7 +1,7 @@
 #profile-title: Bounty VPN | Client verified
 #profile-update-interval: 1
 # Verified from a client network; a snapshot, not an uptime guarantee.
-# Published UTC: 2026-12-07T18:04:25Z
+# Published UTC: 2026-12-07T19:01:28Z
 vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:2053?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
 vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:443?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
 vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@82.24.142.137:4443?encryption=none&type=ws&security=tls&sni=alfa.82-24-142-137.sslip.io&alpn=http/1.1&fp=chrome&path=/alfa-ws
