@@ -48,7 +48,7 @@ def measure(recs,fn,xray,base_port=46000,workers=12,chunk=48,interface=None,on_r
         print(json.dumps({'checked':len(result),'total':len(recs),'passed':sum(v['ok'] for v in result.values())}),flush=True)
     return result
 
-def check(lines,xray,output,base_port=46000,interface=None,workers=24):
+def check(lines,xray,output,base_port=46000,interface=None,workers=24,require_sustained=False):
     os.umask(0o077)
     out=pathlib.Path(output);out.mkdir(parents=True,exist_ok=True)
     rejected={};recs=[];seen=set()
@@ -73,7 +73,7 @@ def check(lines,xray,output,base_port=46000,interface=None,workers=24):
         quick=measure(recs,connection.quick,xray,base_port,workers,72,interface,writer(f))
     alive=[r for r in recs if quick[r['base']]['ok']]
     with (out/'quality.jsonl').open('w') as f:
-        quality=measure(alive,connection.quality,xray,base_port,min(workers,6),12,interface,writer(f))
+        quality=measure(alive,lambda port:connection.quality(port,require_sustained),xray,base_port,min(workers,6),12,interface,writer(f))
     chosen=[(r,quality[r['base']]) for r in alive if quality[r['base']]['ok'] and quality[r['base']].get('cc')!='RU']
     chosen.sort(key=lambda rv:(-rv[1]['passes'],rv[1]['download_ms']))
     keys=[{'uri':r['base'],'cc':v.get('cc',''),'ms':v['ms'],'passes':v['passes']} for r,v in chosen]
@@ -83,6 +83,7 @@ def check(lines,xray,output,base_port=46000,interface=None,workers=24):
         'config_rejected':config_rejected,'format_rejections':rejected,
         'quick_pass':len(alive),'quality_pass':sum(v['ok'] for v in quality.values()),'publication_eligible':len(keys),
         'strict_3_of_3':sum(v['passes']==3 for _,v in chosen),'ids':[ident(r) for r,_ in chosen],
+        'requires_sustained':require_sustained,
         'ru_exit_excluded':[ident(r) for r in alive if quality[r['base']].get('cc')=='RU'],
         'completed_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     (out/'summary.json').write_text(json.dumps(report,indent=2));return chosen
@@ -92,10 +93,11 @@ def main():
     ap.add_argument('--input',action='append',required=True);ap.add_argument('--output',required=True)
     ap.add_argument('--xray',required=True);ap.add_argument('--base-port',type=int,default=46000)
     ap.add_argument('--interface');ap.add_argument('--workers',type=int,default=24)
+    ap.add_argument('--sustained',action='store_true')
     a=ap.parse_args()
     if not 1<=a.workers<=32:ap.error('workers must be 1..32')
     lines=[l for name in a.input for l in split_subscription(pathlib.Path(name).read_text())]
-    chosen=check(lines,a.xray,a.output,a.base_port,a.interface,a.workers)
+    chosen=check(lines,a.xray,a.output,a.base_port,a.interface,a.workers,a.sustained)
     print('Publication eligible:',len(chosen),flush=True)
 
 if __name__=='__main__':main()

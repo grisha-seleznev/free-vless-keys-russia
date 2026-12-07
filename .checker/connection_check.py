@@ -60,16 +60,18 @@ def outbound(r,tag):
         settings={'vnext':[{'address':r['host'],'port':r['port'],'users':[user]}]}
     return {'tag':tag,'protocol':r['scheme'],'settings':settings,'streamSettings':ss}
 
-def request(port,url,expected=200,size=0,timeout=20,body=False):
+def request(port,url,expected=200,size=0,timeout=20,body=False,rate=None):
     command=['curl','-sS','--noproxy','','--socks5-hostname',f'127.0.0.1:{port}',
         '--connect-timeout','10','--max-time',str(timeout),'--speed-time','8','--speed-limit','1024']
     command += ['-w','\n%{http_code} %{size_download} %{time_total} %{speed_download}']
+    if rate:command += ['--limit-rate',str(rate)]
     if not body:command += ['-o',os.devnull]
     try:
         p=subprocess.run(command+[url],capture_output=True,text=True,timeout=timeout+3)
         content,_,metrics=p.stdout.rpartition('\n')
         status,n,seconds,speed=metrics.split()
-        return {'ok':p.returncode==0 and int(status)==expected and float(n)>=size,'exit':p.returncode,
+        error_kind=('stall' if 'too slow' in p.stderr.lower() else 'deadline' if p.returncode==28 and float(seconds)>=timeout-.5 else 'connect_timeout' if p.returncode==28 else 'transfer_error' if p.returncode else '')
+        return {'ok':p.returncode==0 and int(status)==expected and float(n)>=size,'exit':p.returncode,'error_kind':error_kind,
             'http':int(status),'bytes':int(float(n)),'seconds':float(seconds),'speed':float(speed),
             **({'body':content} if body else {})}
     except (OSError,ValueError,subprocess.TimeoutExpired):return {'ok':False,'exit':-1,'http':0,'bytes':0,'seconds':timeout}
@@ -82,13 +84,37 @@ def quick(port):
     good=next((v for v in tests if v['ok']),None)
     return {'ok':bool(good),'ms':max(1,int(good['seconds']*1000)) if good else None,'tests':tests}
 
-def quality(port):
-    tests=[request(port,f'https://speed.cloudflare.com/__down?bytes=1048576&round={i}',size=1048576,timeout=25) for i in range(3)]
+def quality(port,require_sustained=False):
+    tests=[]
+    for i in range(3):
+        value=request(port,f'https://speed.cloudflare.com/__down?bytes=1048576&round={i}',size=1048576,timeout=25)
+        value['source']='cloudflare'
+        if not value['ok']:
+            backup=request(port,'https://proof.ovh.net/files/1Mb.dat',size=1048576,timeout=25)
+            backup['source']='ovh';backup['first_source_attempt']=value;value=backup
+        tests.append(value)
     passed=[v for v in tests if v['ok']]
     trace=request(port,'https://www.cloudflare.com/cdn-cgi/trace',body=True,timeout=12)
     cc=next((l[4:].strip() for l in trace.get('body','').splitlines() if l.startswith('loc=')),'')
     instagram=request(port,'https://www.instagram.com/',timeout=12)
-    return {'ok':len(passed)>=2,'passes':len(passed),'strict_ok':len(passed)==3,'cc':cc,
+    value={'ok':len(passed)>=2,'passes':len(passed),'strict_ok':len(passed)==3,'cc':cc,
         'ms':int(min((v['seconds'] for v in passed),default=25)*1000),
         'download_ms':int(sum(v['seconds'] for v in passed)/max(1,len(passed))*1000),
         'downloads':tests,'instagram':{k:v for k,v in instagram.items() if k!='body'}}
+    if require_sustained and value['ok']:
+        value['sustained']=sustained(port,rate=131072,timeout=100)
+        value['ok']=value['sustained']['ok']
+    return value
+
+def sustained(port,rate=65536,timeout=180):
+    def active_window(v):
+        v['fully_downloaded']=v['ok']
+        if not v['ok'] and v.get('error_kind')=='deadline' and v.get('http')==200 and v.get('seconds',0)>=60 and v.get('bytes',0)>=2097152:
+            v['ok']=True;v['window_pass']=True
+        return v
+    first=active_window(request(port,'https://speed.cloudflare.com/__down?bytes=8388608',size=8388608,timeout=timeout,rate=rate))
+    first['source']='cloudflare'
+    if first['ok']:return first
+    backup=active_window(request(port,'https://proof.ovh.net/files/10Mb.dat',size=10485760,timeout=timeout,rate=rate))
+    backup['source']='ovh';backup['first_source_attempt']=first
+    return backup
