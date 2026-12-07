@@ -1,18 +1,19 @@
 <div align="center">
 
-# 🔑 Бесплатные VLESS ключи для России — Bounty VPN
+# 🔑 Бесплатные VPN-ключи для России — Bounty VPN
 
 ### 🤖 Ключи в Telegram: **[@vless_bounty_bot](https://t.me/vless_bounty_bot)** · 📢 Канал: **[@bounty_configs](https://t.me/bounty_configs)**
 
-**Рабочих ключей: 61** · **Обновлено: 07.12.2026 21:04 МСК** · обновление каждые 1 часа
+**Рабочих ключей: 61** · **Обновлено: 07.12.2026 21:04 МСК** · проверка обновлений приложением каждый час
 
 </div>
 
 ---
 
-Бесплатные **VLESS Reality** конфиги (v2ray / xray) для обхода блокировок в России.
-Каждые 1 часа список собирается заново, и каждый ключ проверяется **настоящим подключением**
-через xray — в подписку попадают только рабочие.
+Бесплатные конфигурации **VLESS TLS/Reality, Trojan и Hysteria2** для России.
+Список обновляется после проверки реального трафика из РФ: нескольких загрузок
+и длительной передачи через Xray или sing-box. Свежая положительная проверка
+из клиентской сети также может подтвердить ключ. Доступность зависит от провайдера и времени.
 
 ## 🚀 Как подключиться — одна ссылка-подписка
 
@@ -24,7 +25,10 @@ https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/su
 ```
 
 Если приложение не понимает эту ссылку — попробуй base64-вариант: `https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt`
-или открой [keys.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/keys.txt) и скопируй любой ключ `vless://...`.
+или открой [keys.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/keys.txt) и скопируй подходящий ключ `vless://...`, `trojan://...` или `hysteria2://...`.
+
+Отдельная подписка с дополнительной проверкой из клиентской сети: [client-verified.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/client-verified.txt).
+Дата публикации указана внутри файла; это результат проверки, а не гарантия непрерывной работы.
 
 ## 📱 Приложения, которые можно скачать в России
 
