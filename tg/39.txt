@@ -11,3 +11,5 @@ hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=w
 hysteria2://a297506d-7144-40dd-95a8-8f36294ca7ba@48.102.143.105:443?sni=se-reserv.alderfield.apruxdomain.xyz&fp=firefox&alpn=h3#%F0%9F%94%91%20066%20%F0%9F%87%B8%F0%9F%87%AA%20Bounty%20VPN%20%7C%20%40vless_bounty_bot
 hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=off#%F0%9F%94%91%20070%20%F0%9F%87%AF%F0%9F%87%B5%20Bounty%20VPN%20%7C%20%40vless_bounty_bot
 hysteria2://fce629d692a7b1ad71a17dae29d8b3c6@172.87.24.53:8443?insecure=1#%F0%9F%94%91%20075%20%F0%9F%87%BA%F0%9F%87%B8%20Bounty%20VPN%20%7C%20%40vless_bounty_bot
+hysteria2://bf4a73fb-a07f-4e76-9d60-254347aebea1@2.26.96.162:443?sni=nl.alderfield.apruxdomain.xyz&fp=firefox&alpn=h3#%F0%9F%94%91%20Splate%2002%20%F0%9F%87%B3%F0%9F%87%B1%20%7C%20%40vless_bounty_bot
+hysteria2://a297506d-7144-40dd-95a8-8f36294ca7ba@2.26.96.162:443?sni=nl.alderfield.apruxdomain.xyz&fp=firefox&alpn=h3#%F0%9F%94%91%20Splate%2003%20%F0%9F%87%B3%F0%9F%87%B1%20%7C%20%40vless_bounty_bot
