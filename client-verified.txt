@@ -1,4 +1,4 @@
 #profile-title: Bounty VPN | Client verified
 #profile-update-interval: 1
 # Verified from a client network; a snapshot, not an uptime guarantee.
-# Published UTC: 2026-12-11T02:11:36Z
+# Published UTC: 2026-12-11T04:03:30Z
