@@ -4,15 +4,15 @@
 
 ### 🤖 Ключи в Telegram: **[@vless_bounty_bot](https://t.me/vless_bounty_bot)** · 📢 Канал: **[@bounty_configs](https://t.me/bounty_configs)**
 
-**Проверено ключей: 3** · **Проверено: 31.12.2026 15:47 МСК** · проверка обновлений приложением раз в час.
+**Проверено ключей: 7** · **Проверено: **
 
 </div>
 
 ---
 
-В этом списке три конфигурации VLESS. Каждая прошла две проверки из домашней сети в России через Xray.
-В каждом раунде открылись Cloudflare и Google и полностью загрузился файл размером 1 МиБ.
-Доступность и скорость зависят от провайдера и времени.
+6 Shadowsocks, 1 VLESS.
+
+Каждый ключ прошёл два раунда проверки из домашней сети в России через Xray. В обоих раундах открылись Cloudflare и Google. В первом раунде загрузили 128 КиБ с GitHub или jsDelivr, во втором — 128 КиБ с CacheFly. Доступность зависит от провайдера и времени.
 
 ## 🚀 Как подключиться — одна ссылка-подписка
 
@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/su
 ```
 
 Если приложение не понимает эту ссылку — попробуй base64-вариант: `https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt`
-или открой [keys.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/keys.txt) и скопируй подходящий ключ `vless://...`.
+или открой [keys.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/keys.txt) и скопируй подходящую строку целиком.
 
 Копия проверенного списка: [client-verified.txt](https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/client-verified.txt).
 Дата публикации указана внутри файла; это результат проверки, а не гарантия непрерывной работы.
