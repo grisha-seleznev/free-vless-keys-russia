@@ -74,7 +74,7 @@ def check(lines,xray,output,base_port=46000,interface=None,workers=24,require_su
     alive=[r for r in recs if quick[r['base']]['ok']]
     with (out/'quality.jsonl').open('w') as f:
         quality=measure(alive,lambda port:connection.quality(port,require_sustained),xray,base_port,min(workers,6),12,interface,writer(f))
-    chosen=[(r,quality[r['base']]) for r in alive if quality[r['base']]['ok'] and quality[r['base']].get('cc')!='RU']
+    chosen=[(r,quality[r['base']]) for r in alive if quality[r['base']]['ok'] and connection.foreign_exit(quality[r['base']].get('cc'))]
     chosen.sort(key=lambda rv:(-rv[1]['passes'],rv[1]['download_ms']))
     keys=[{'uri':r['base'],'cc':v.get('cc',''),'ms':v['ms'],'passes':v['passes']} for r,v in chosen]
     (out/'payload.json').write_text(json.dumps({'keys':keys,'polymarket':[]}))

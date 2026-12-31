@@ -61,7 +61,7 @@ def outbound(r,tag):
     return {'tag':tag,'protocol':r['scheme'],'settings':settings,'streamSettings':ss}
 
 def request(port,url,expected=200,size=0,timeout=20,body=False,rate=None):
-    command=['curl','-sS','--noproxy','','--socks5-hostname',f'127.0.0.1:{port}',
+    command=['curl','-q','-sS','--noproxy','','--socks5-hostname',f'127.0.0.1:{port}',
         '--connect-timeout','10','--max-time',str(timeout),'--speed-time','8','--speed-limit','1024']
     command += ['-w','\n%{http_code} %{size_download} %{time_total} %{speed_download}']
     if rate:command += ['--limit-rate',str(rate)]
@@ -83,6 +83,9 @@ def quick(port):
         if tests[-1]['ok']:break
     good=next((v for v in tests if v['ok']),None)
     return {'ok':bool(good),'ms':max(1,int(good['seconds']*1000)) if good else None,'tests':tests}
+
+def foreign_exit(cc):
+    return isinstance(cc, str) and bool(re.fullmatch('[A-Z]{2}', cc)) and cc not in ('RU', 'XX', 'T1')
 
 def quality(port,require_sustained=False):
     tests=[]
@@ -107,14 +110,13 @@ def quality(port,require_sustained=False):
     return value
 
 def sustained(port,rate=65536,timeout=180):
-    def active_window(v):
-        v['fully_downloaded']=v['ok']
-        if not v['ok'] and v.get('error_kind')=='deadline' and v.get('http')==200 and v.get('seconds',0)>=60 and v.get('bytes',0)>=2097152:
-            v['ok']=True;v['window_pass']=True
+    def download(url, size):
+        v=request(port,url,size=size,timeout=timeout,rate=rate)
+        v['ok']=v['fully_downloaded']=bool(v['ok'] and v['exit']==0 and v['http']==200 and v['bytes']>=size)
         return v
-    first=active_window(request(port,'https://speed.cloudflare.com/__down?bytes=8388608',size=8388608,timeout=timeout,rate=rate))
+    first=download('https://speed.cloudflare.com/__down?bytes=8388608',8388608)
     first['source']='cloudflare'
     if first['ok']:return first
-    backup=active_window(request(port,'https://proof.ovh.net/files/10Mb.dat',size=10485760,timeout=timeout,rate=rate))
+    backup=download('https://proof.ovh.net/files/10Mb.dat',10485760)
     backup['source']='ovh';backup['first_source_attempt']=first
     return backup
