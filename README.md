@@ -4,13 +4,13 @@
 
 ### 🤖 Ключи в Telegram: **[@vless_bounty_bot](https://t.me/vless_bounty_bot)** · 📢 Канал: **[@bounty_configs](https://t.me/bounty_configs)**
 
-**Проверено ключей: 11** · **Проверено: **
+**Проверено ключей: 20** · **Проверено: **
 
 </div>
 
 ---
 
-6 Shadowsocks, 5 VLESS.
+6 Shadowsocks, 14 VLESS.
 
 Каждый ключ прошёл два раунда проверки из домашней сети в России через Xray. В обоих раундах открылись Cloudflare и Google. В первом раунде загрузили 128 КиБ с GitHub или jsDelivr, во втором — 128 КиБ с CacheFly. Доступность зависит от провайдера и времени.
 
